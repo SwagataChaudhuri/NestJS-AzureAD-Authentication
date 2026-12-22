@@ -14,15 +14,15 @@ Sample implementation to demonstrate how to implement Azure Active Directory aut
 
 This repository contains a sample implementation of `Azure AD` authentication in `NestJS` using custom strategies. The sample implementation is based on the [NestJS official documentation](https://docs.nestjs.com/techniques/authentication#implementing-passport-strategies) with customization to interact and authenticate with Azure Active Directory.
 
-Built on **NestJS v12**, running as CommonJS on Node.js while consuming Nest's
-ESM-only packages via Node's native `require(esm)` support.
+Built on **NestJS v12** as a native ES modules (ESM) project, matching Nest's own
+ESM-only packages. Relative imports therefore end in `.js`, for example
+`./app.module.js`.
 
 ---
 
 ## **Requirements**
 
-- Node.js **>= 24.9** (needed for Jest to load Nest's ESM packages during
-  tests — see [Testing](#testing)).
+- Node.js **>= 24.9**
 - [pnpm](https://pnpm.io/)
 
 ---
@@ -70,14 +70,10 @@ $ pnpm run start:prod
 
 ## **Testing**
 
-The application has tests configured using `Jest`. Unit tests are colocated next to
+The application has tests configured using `Vitest`. Unit tests are colocated next to
 the code they cover (`src/**/test/*.spec.ts`), and e2e tests live in the top-level
 `test` directory. The tests are also configured to generate coverage reports. The
 coverage reports are generated in the `coverage` directory.
-
-Nest's `@nestjs/*` packages ship as ESM. Jest loads them via Node's
-`require(esm)` support, which needs both the `--experimental-vm-modules` flag
-(already wired into the `test*` scripts via `NODE_OPTIONS`) and Node **24.9+**.
 
 ### **Unit Tests**
 
@@ -112,7 +108,7 @@ $ pnpm run format
 ```
 
 Linting uses [oxlint](https://oxc.rs/docs/guide/usage/linter.html), the
-lint tool shipped by the current NestJS CommonJS/Jest project scaffold.
+lint tool shipped by the current NestJS project scaffold.
 
 ---
 
@@ -143,7 +139,7 @@ Contributions are welcome! Please feel free to submit a Pull Request in case you
 ## **Acknowledgements**
 
 - [NestJS](https://nestjs.com/)
-- [Jest](https://jestjs.io/)
+- [Vitest](https://vitest.dev/)
 - [TypeScript](https://www.typescriptlang.org/)
 - [Azure Active Directory](https://azure.microsoft.com/en-us/services/active-directory/)
 - [Passport](http://www.passportjs.org/)

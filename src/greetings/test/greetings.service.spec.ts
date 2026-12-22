@@ -1,5 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { GreetingsService } from '../greetings.service';
+import { GreetingsService } from '../greetings.service.js';
 import { PassportModule } from '@nestjs/passport';
 
 const response = { message: 'Welcome User !! Greetings from NestJS !!' };

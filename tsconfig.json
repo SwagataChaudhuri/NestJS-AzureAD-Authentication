@@ -20,7 +20,7 @@
     "strictBindCallApply": false,
     "forceConsistentCasingInFileNames": false,
     "noFallthroughCasesInSwitch": false,
-    "types": ["node", "jest", "express", "supertest"]
+    "types": ["node", "vitest/globals", "express", "supertest"]
   },
   "exclude": ["node_modules", "dist"]
 }

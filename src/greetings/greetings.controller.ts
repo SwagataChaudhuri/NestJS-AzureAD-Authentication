@@ -1,7 +1,7 @@
 import { Controller, Get, Param, UseGuards } from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
 import { ApiTags, ApiBearerAuth } from '@nestjs/swagger';
-import { GreetingsService, type GreetingsResponse } from './greetings.service';
+import { GreetingsService, type GreetingsResponse } from './greetings.service.js';
 
 @ApiTags('Greetings')
 @Controller('greetings')

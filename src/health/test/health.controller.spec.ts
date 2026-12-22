@@ -1,6 +1,6 @@
 import { HealthCheckService, TerminusModule } from '@nestjs/terminus';
 import { Test, TestingModule } from '@nestjs/testing';
-import { HealthController } from '../health.controller';
+import { HealthController } from '../health.controller.js';
 
 describe('HealthController', () => {
   let controller: HealthController;
@@ -13,7 +13,7 @@ describe('HealthController', () => {
 
     controller = module.get<HealthController>(HealthController);
     spyservice = module.get<HealthCheckService>(HealthCheckService);
-    spyservice.check = jest.fn().mockResolvedValueOnce({ status: 'ok' });
+    spyservice.check = vi.fn().mockResolvedValueOnce({ status: 'ok' });
   });
 
   it('HealthController - should be defined', () => {
