@@ -5,7 +5,6 @@
     "@typescript-eslint/no-floating-promises": "warn"
   },
   "env": {
-    "node": true,
-    "jest": true
+    "node": true
   }
 }

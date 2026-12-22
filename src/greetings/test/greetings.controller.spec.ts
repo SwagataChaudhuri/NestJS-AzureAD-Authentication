@@ -1,6 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { GreetingsController } from '../greetings.controller';
-import { GreetingsService } from '../greetings.service';
+import { GreetingsController } from '../greetings.controller.js';
+import { GreetingsService } from '../greetings.service.js';
 import { PassportModule } from '@nestjs/passport';
 
 const response = { message: 'Welcome User !! Greetings from NestJS !!' };
@@ -23,8 +23,8 @@ describe('GreetingsController', () => {
     controller = module.get<GreetingsController>(GreetingsController);
     spyservice = module.get<GreetingsService>(GreetingsService);
 
-    spyservice.getGreetings = jest.fn().mockResolvedValue(response);
-    spyservice.getGreetingsPersonalized = jest.fn().mockResolvedValue(response);
+    spyservice.getGreetings = vi.fn().mockResolvedValue(response);
+    spyservice.getGreetingsPersonalized = vi.fn().mockResolvedValue(response);
   });
 
   it('GreetingsController - should be defined', () => {

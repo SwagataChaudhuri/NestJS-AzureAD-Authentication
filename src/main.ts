@@ -1,5 +1,5 @@
 import { NestApplication, NestFactory } from '@nestjs/core';
-import { AppModule } from './app.module';
+import { AppModule } from './app.module.js';
 import { ConfigService } from '@nestjs/config';
 import { Logger } from '@nestjs/common';
 import { NestExpressApplication } from '@nestjs/platform-express';
@@ -33,4 +33,4 @@ async function bootstrap() {
   await app.listen(port);
   logger.log(`Application started and listening on ${port}`);
 }
-bootstrap();
+await bootstrap();

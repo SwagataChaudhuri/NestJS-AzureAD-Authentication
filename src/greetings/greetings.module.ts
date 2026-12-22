@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
-import { GreetingsController } from './greetings.controller';
-import { GreetingsService } from './greetings.service';
+import { GreetingsController } from './greetings.controller.js';
+import { GreetingsService } from './greetings.service.js';
 import { PassportModule } from '@nestjs/passport';
 
 @Module({
